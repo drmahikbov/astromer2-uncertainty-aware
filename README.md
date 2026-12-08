@@ -28,6 +28,6 @@ These components support the comparison of uncertainty-aware attention variants 
 ## Checkpoints and citation
 
 - **Original ASTROMER 2 MACHO weights.** Cite the upstream paper and download `pt_macho_v2_2025.zip` from the authors’ supplementary record. [Paper](https://arxiv.org/abs/2502.02717) · [Zenodo record](https://doi.org/10.5281/zenodo.18207945)
-- **M0 fine-tuned checkpoint.** This fork’s conventional-attention baseline was fine-tuned on simulated periodic light curves. The reserved DOI will resolve after publication. [M0 Zenodo DOI](https://doi.org/10.5281/zenodo.24986593)
+- **M0 fine-tuned checkpoint.** This fork’s conventional-attention baseline was fine-tuned on simulated periodic light curves. The Zenodo release is pending publication (reserved DOI `10.5281/zenodo.24986593`).
 
 See the [contribution guide](CONTRIBUTING.md) for project responsibilities and integration conventions.
