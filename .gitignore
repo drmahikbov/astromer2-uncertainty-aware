@@ -11,3 +11,26 @@ big_atlas.zip
 user
 literature
 results
+
+# Our additions
+
+# Python and Jupyter
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+.DS_Store
+
+# Generated simulation datasets
+/data/synthetic/
+/my-notebooks/data/
+
+# Generated representations
+/representations/
+
+# Pretrained and fine-tuned checkpoints
+/weights/
+/my-notebooks/weights/
+
+# Local experimental outputs
+/results/

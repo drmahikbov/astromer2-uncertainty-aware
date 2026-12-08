@@ -1,0 +1,5 @@
+TensorFlow 2.14.1, devices: [PhysicalDevice(name='/physical_device:CPU:0', device_type='CPU')]
+2026-12-06 17:16:37,845 - WARNING - At this time, the v2.11+ optimizer `tf.keras.optimizers.Adam` runs slowly on M1/M2 Macs, please use the legacy Keras optimizer instead, located at `tf.keras.optimizers.legacy.Adam`.
+[INFO] Sampling random windows
+Five warm-up steps: 5.77 s
+cpu: median 438.2 ms/step, 73.0 curves/s, final loss 0.581063
