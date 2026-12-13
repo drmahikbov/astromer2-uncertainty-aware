@@ -1,0 +1,72 @@
+@import '@fontsource/inter/400.css';
+@import '@fontsource/inter/600.css';
+@import '@fontsource/inter/700.css';
+
+.slidev-layout.astromer-ii {
+  padding: 38px 54px;
+  font-size: 20px;
+  font-family: Inter, sans-serif;
+  color: #18384c;
+  line-height: 1.4;
+  background: white;
+}
+.slidev-layout.astromer-ii h1 {
+  color: #123b58;
+  font-size: 36px;
+  line-height: 1.15;
+  letter-spacing: -.035em;
+  font-weight: 650;
+  margin: 0 0 18px;
+}
+.slidev-layout.astromer-ii h3 {
+  color:#123b58;
+  margin: 16px 0 8px;
+  font-size:22px;
+  font-weight:600;
+  line-height:1.25;
+}
+.slidev-layout.astromer-ii p {
+  line-height:1.4;
+  margin: 12px 0;
+  opacity:1;
+}
+.astromer-ii .katex {font-size:1.12em}
+.astromer-ii .katex-display {font-size: 22px; margin: 22px 0;}
+.astromer-ii .katex-display>.katex {overflow:visible}
+.astromer-ii strong {font-weight:600; color:#006e70}
+.astromer-ii img {display:block; object-fit:contain;}
+.astromer-ii .curve {width:97%; margin:14px auto 16px}
+.astromer-ii.observation .katex-display {margin-top:19px; font-size:24px}
+.astromer-ii .toy-caption {color:#123b58;font-weight:600;margin:19px 0 7px}
+.slidev-layout.astromer-ii table {width:100%; margin:0;font-size:19px; border-collapse:collapse}
+.slidev-layout.astromer-ii tr {border-bottom:1px solid #cbd9e2}
+.slidev-layout.astromer-ii th,.slidev-layout.astromer-ii td {padding:7px 12px; line-height:1.25;}
+.slidev-layout.astromer-ii th {font-weight:600;color:#123b58; font-size:18px}
+.slidev-layout.astromer-ii th:first-child,.slidev-layout.astromer-ii td:first-child {padding-left:0}
+.astromer-ii.attend th:not(:first-child),.astromer-ii.attend td:not(:first-child){text-align:right}
+.astromer-ii.attend td:last-child {color:#007776}
+.astromer-ii.attend .katex-display {margin:17px 0 18px; font-size:20.5px}
+.astromer-ii.pooling .katex-display {margin:16px 0 8px;font-size:20.5px}
+.astromer-ii .heat {width:88%; margin:0 auto}
+.astromer-ii.aggregate .katex-display {margin:14px 0 3px}
+.astromer-ii .weights {width:92%;margin:0 auto 7px}
+.astromer-ii .split {display:grid;grid-template-columns: 1.12fr 1fr; align-items:center;column-gap:26px;margin-top:18px}
+.astromer-ii .split p {font-size:19px;margin:9px 0;line-height:1.38}
+.astromer-ii .gauss {width:320px;margin:0 auto 4px}
+.astromer-ii .fig-note {font-size:15.5px;color:#425c71;text-align:center}
+.astromer-ii.density .katex-display {font-size:22px;margin:12px 0 0}
+.astromer-ii .loss-example {margin:25px 0 30px}
+.astromer-ii.training .katex-display {margin:28px 0;font-size:27px}
+.astromer-ii.training table {margin-top:26px}
+.slidev-layout.astromer-ii.training th,.slidev-layout.astromer-ii.training td{padding-top:12px;padding-bottom:12px;text-align:left}
+.astromer-ii.training td:first-child {width:47%}
+.astromer-ii .compare {display:grid;grid-template-columns:498px 1fr;column-gap:36px;align-items:center;margin:16px 0 14px}
+.astromer-ii .panel-view {overflow:hidden;width:498px;height:338px;position:relative;}
+.astromer-ii .panel-source {position:absolute;top:-109px;left:-501px;width:1348px;max-width:none;height:auto;}
+.astromer-ii .explain p {margin:21px 0}
+.astromer-ii .explain span.blue {color:#1f77b4;font-weight:600}
+.astromer-ii .explain span.black {color:#111;font-weight:600}
+.astromer-ii .explain span.red {color:#c92424;font-weight:600}
+
+.astromer-ii.query p {margin:23px 0}
+.astromer-ii.query .katex-display {margin:32px 0;font-size:22px}
