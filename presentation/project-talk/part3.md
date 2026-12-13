@@ -301,7 +301,7 @@ $$
 <!--
 **Notes**
 
-- Optional. The top equation writes the magnitude map and sinusoidal time encoding from Part II explicitly. We show extraction without artificial masking. During training M1 replaces an intentionally hidden input magnitude with the learned token.
+- Optional. The top equation shows how ASTROMER combines a magnitude embedding with a sinusoidal time encoding. We show extraction without artificial masking. During training M1 replaces an intentionally hidden input magnitude with the learned token.
 - [click] The new matrix has 256 rows and one column. Each coordinate gets its own learned multiplier for the logarithm of the reported standard deviation relative to one magnitude.
 - Use the positive raw standard deviation. Centring this channel would lose the absolute scale and could produce nonpositive inputs to the logarithm.
 - At initialization the new projection is zero. Scaling all errors by a factor r later adds Wσ times log r to the embedding, with other inputs fixed. The architecture does not require a noisy measurement to have less influence.
@@ -391,7 +391,7 @@ M2 borrows this factor and learns a separate scale $\tau$ for each attention hea
 $$
 \boxed{
 \mathbf o_i=\sum_{j=1}^{200}
-\underbrace{A_{ij}}_{\text{attention weight}}
+\underbrace{\alpha_{ij}}_{\text{attention weight}}
 \ \underbrace{{\color{#007776}\frac{\tau^2}{\tau^2+\sigma_j^2}}}_{\text{reliability gate}}
 \ \underbrace{\mathbf v_j}_{\text{value vector}}
 }
@@ -465,7 +465,7 @@ With the attention weight fixed, how much of the original value passes through?
 </div>
 </div>
 
-<div class="numerical">In our earlier example, a contribution of <b>−0.30</b> becomes <strong>{{ (-0.30*gate).toFixed(3).replace('-', '−') }}</strong>.</div>
+<div class="numerical">A contribution of <b>−0.30</b> becomes <strong>{{ (-0.30*gate).toFixed(3).replace('-', '−') }}</strong>.</div>
 
 <script setup>
 import { ref, computed } from 'vue'
@@ -497,7 +497,7 @@ const curve = computed(() => Array.from({ length: 201 }, (_, i) =>
 <!--
 **Notes**
 
-- Recall the second row of the three-observation example. Its attention weight was 0.3 and its value coordinate was −1. The ungated contribution was −0.30.
+- For example, take an attention weight of 0.3 and a value coordinate of −1. Their product gives the ungated contribution of −0.30.
 - The orange dot starts at an error twice the head scale. The gate keeps 20%, so the contribution becomes −0.06. Both controls use magnitude units.
 - Move the reported error to 1.0 while the head scale stays at 1.0. Half the value now passes through. Increasing the head scale at fixed error produces less attenuation.
 - During inference the learned scale is fixed. The second slider lets us compare how two heads with different fitted scales would treat the same observation.
@@ -506,7 +506,7 @@ const curve = computed(() => Array.from({ length: 201 }, (_, i) =>
 
 **Sources**
 
-- Notebook 10_finetune_variants_ready.ipynb, section 5. The live graph evaluates the implemented gate. The original scalar contribution is the illustrative example from Part II.
+- Notebook 10_finetune_variants_ready.ipynb, section 5. The live graph evaluates the implemented gate. The attention weight and value coordinate are illustrative.
 -->
 
 ---

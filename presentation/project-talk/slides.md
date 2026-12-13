@@ -22,3 +22,7 @@ src: ./part4.md
 ---
 src: ./part5.md
 ---
+
+---
+src: ./part-2/appendix.md
+---

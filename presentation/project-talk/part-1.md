@@ -286,20 +286,20 @@ $$
 
 <v-click>
 
-The pooling function $A$ gives the same summary $z$. The means $m=(\bar t,\bar y)$ also stay fixed.
+Pooling with $A$ gives the same vector $\mathbf z$. The means $m=(\bar t,\bar y)$ stay fixed.
 
 $$
-z_1=A(\mathcal H(X_1))=A(\mathcal H(X_2))=z_2.
+\mathbf z_1=A(\mathcal H(X_1))=A(\mathcal H(X_2))=\mathbf z_2.
 $$
 
 </v-click>
 
 <v-click>
 
-The network uses only $z$ and $m$. Its estimate $q_\phi$ stays fixed as the exact posterior $p$ changes.
+The network sees only $\mathbf z$ and $m$, so $q_\phi$ stays fixed as the exact posterior $p$ changes.
 
 $$
-q_\phi(\theta\mid z_1,m)=q_\phi(\theta\mid z_2,m)
+q_\phi(\theta\mid\mathbf z_1,m)=q_\phi(\theta\mid\mathbf z_2,m)
 \qquad\text{but}\qquad
 p(\theta\mid X_1)\ne p(\theta\mid X_2).
 $$
