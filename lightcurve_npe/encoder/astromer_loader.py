@@ -21,32 +21,51 @@ def get_synthetic_loader(
     same_frac: float = 0.2,
     shuffle: bool = False,
     seed: int | None = None,
+    include_uncertainties: bool = False,
 ) -> tf.data.Dataset:
 
-    # 1. Load raw NumPy light curves
     dataset = load_numpy(curves)
 
-    # 2. Shuffle light curves
     if shuffle:
         dataset = dataset.shuffle(
             buffer_size=min(len(curves), 10_000),
             seed=seed,
         )
 
-    # 3. Filter invalid short sequences
     dataset = dataset.filter(filter_fn)
 
-    # 4. Create observation windows
     dataset = pp.to_windows(
         dataset,
         window_size=window_size,
         sampling=True,
     )
 
-    # 5. Apply original mean centring
+    # Preserve raw uncertainties after selecting the window.
+    if include_uncertainties:
+
+        def retain_uncertainties(window):
+            window = window.copy()
+
+            sigmas = window["input"][:, 2:3]
+
+            tf.debugging.assert_all_finite(
+                sigmas,
+                "Measurement uncertainties must be finite.",
+            )
+
+            tf.debugging.assert_positive(
+                sigmas,
+                message="Measurement uncertainties must be positive.",
+            )
+
+            window["uncertainties"] = sigmas
+
+            return window
+
+        dataset = dataset.map(retain_uncertainties)
+
     dataset = dataset.map(pp.standardize)
 
-    # 6. Apply original masking procedure
     dataset, shapes = mask_dataset(
         dataset,
         msk_frac=probed_frac,
@@ -55,20 +74,28 @@ def get_synthetic_loader(
         window_size=window_size,
     )
 
-    # 7. Batch the observations
+    if include_uncertainties:
+        shapes["uncertainties"] = [window_size, 1]
+
     dataset = dataset.padded_batch(
         batch_size,
         padded_shapes=shapes,
     )
 
-    # 8. Construct model inputs and targets
-    dataset = dataset.map(
-        lambda batch: format_inp_astromer(
+    def format_batch(batch):
+        inputs, targets = format_inp_astromer(
             batch,
             aversion="base",
-        ),
+        )
+
+        if include_uncertainties:
+            inputs["uncertainties"] = batch["uncertainties"]
+
+        return inputs, targets
+
+    dataset = dataset.map(
+        format_batch,
         num_parallel_calls=tf.data.AUTOTUNE,
     )
 
-    # 9. Prefetch subsequent batches
     return dataset.prefetch(tf.data.AUTOTUNE)

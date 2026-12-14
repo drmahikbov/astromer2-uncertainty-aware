@@ -27,7 +27,6 @@ class BaseSimulator(ABC):
         ...
 
     # Optional methods
-
     def log_prior(self, theta: NDArray):
         """Evaluate the log prior density, if available."""
         raise NotImplementedError(

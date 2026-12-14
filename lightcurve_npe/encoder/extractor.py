@@ -65,7 +65,7 @@ class RepresentationExtractor(Protocol):
 class Astromer2Extractor:
     """Frozen baseline backed by a local checkout and a TensorFlow checkpoint."""
 
-    def __init__(self, checkpoint: str | Path):
+    def __init__(self, checkpoint: str | Path, *, restored=None,):
 
         checkpoint = (
             Path(checkpoint)
@@ -96,9 +96,21 @@ class Astromer2Extractor:
         self._preprocessing = preprocessing
         self._masking = masking
 
-        model, config = load_pretrained_model(
-            checkpoint
-        )
+        if restored is None:
+
+            # Original P0 and M0 behavior.
+            model, config = load_pretrained_model(checkpoint)
+
+        else:
+
+            # M1 and M2 require their specific architectures.
+            import toml
+
+            model = restored
+            config = toml.load(checkpoint / "config.toml")
+
+            if model.name not in ("M1", "M2"):
+                raise ValueError(model.name)
 
         if config.get("arch") != "base":
             raise ValueError(
@@ -144,8 +156,11 @@ class Astromer2Extractor:
             "normalisation": "per-window centering",
             "pooling": "mean over valid observations",
             "artificial_masking": False,
-            "uncertainty_conditioned": False,
+            "uncertainty_conditioned": restored is not None,
         }
+
+        if restored is not None:
+            self._provenance["variant"] = model.name
         
     def _batches(self, curves, batch_size):
         def retain_uncertainties(window):
@@ -196,6 +211,13 @@ class Astromer2Extractor:
         indices, masks, uncertainties, means, full, pooled = [], [], [], [], [], []
         for batch in self._batches(data, batch_size):
             inputs, _ = self._loaders.format_inp_astromer(batch, aversion="base")
+            if self._provenance["uncertainty_conditioned"]:
+
+                # Recover raw, uncentred measurement uncertainties.
+                inputs["uncertainties"] = (
+                    batch["uncertainties"][..., None]
+                )
+                
             initial, _ = self._encoder.input_format(inputs)
             layers = [initial, *self._encoder(inputs, training=False, z_by_layer=True)]
             valid = inputs["mask_in"][..., 0] == 0
