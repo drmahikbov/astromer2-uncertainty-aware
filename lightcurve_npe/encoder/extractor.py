@@ -242,3 +242,50 @@ class Astromer2Extractor:
             full=np.concatenate(full) if full else None,
             pooled=np.concatenate(pooled) if pooled else None,
         )
+
+    def iter_final_layer(self, curves: np.ndarray, *, batch_size: int = 32):
+        """Yield aligned final-layer batches for single-window curves.
+
+        Positions are in stable timestamp order. Raw timestamps and
+        uncertainties are checked against the encoder's input pipeline.
+        """
+        curves = np.asarray(curves, dtype=np.float32)
+        if (curves.ndim != 3 or curves.shape[-1] != 3
+                or not 5 <= curves.shape[1] <= self._window_size
+                or not len(curves) or batch_size < 1):
+            raise ValueError("Expected nonempty single-window curves and a positive batch size.")
+        if not np.isfinite(curves).all() or np.any(curves[..., 2] <= 0):
+            raise ValueError("Expected finite curves with positive uncertainties.")
+        order = np.argsort(curves[..., 0], axis=1, kind="stable")
+        sorted_curves = np.take_along_axis(curves, order[..., None], axis=1)
+
+        @self._tf.function(reduce_retracing=True)
+        def encode(inputs):
+            return self._encoder(inputs, training=False)
+
+        for batch in self._batches(sorted_curves, batch_size):
+            inputs, _ = self._loaders.format_inp_astromer(batch, aversion="base")
+            if self._provenance["uncertainty_conditioned"]:
+                inputs["uncertainties"] = batch["uncertainties"][..., None]
+            index = batch["lcid"].numpy().astype(np.int64)
+            valid = inputs["mask_in"][..., 0].numpy() == 0
+            times = inputs["times"][..., 0].numpy()
+            sigmas = batch["uncertainties"].numpy()
+            expected = sorted_curves[index]
+            n = expected.shape[1]
+            np.testing.assert_array_equal(valid, np.broadcast_to(
+                np.arange(valid.shape[1]) < n, valid.shape
+            ))
+            means = batch["mean_values"].numpy()
+            np.testing.assert_allclose(
+                times[:, :n], expected[..., 0] - means[:, 0, None], atol=5e-5
+            )
+            np.testing.assert_array_equal(sigmas[:, :n], expected[..., 2])
+            np.testing.assert_allclose(
+                inputs["input"].numpy()[:, :n, 0],
+                expected[..., 1] - means[:, 1, None], atol=5e-6,
+            )
+            # Preserve the source timestamps after verifying the encoder's alignment.
+            absolute_time = np.zeros_like(times)
+            absolute_time[:, :n] = expected[..., 0]
+            yield index, valid, encode(inputs).numpy(), absolute_time, sigmas

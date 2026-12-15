@@ -49,14 +49,15 @@ class StructuredGaussianNPE(nn.Module):
         )
         self.precision_head = nn.Sequential(nn.Linear(32, 64), nn.GELU(), nn.Linear(64, 3))
 
-    def forward(
+    def mean_and_noise(
         self,
         representations: torch.Tensor,
         metadata: torch.Tensor,
         *,
         curves: torch.Tensor,
         mask: torch.Tensor | None = None,
-    ) -> MultivariateNormal:
+    ) -> tuple[torch.Tensor, torch.Tensor]:
+        """Return the direct mean and the pooled features shared with the precision head."""
         if mask is not None:
             keep = mask.unsqueeze(-1)
             curves = torch.where(keep, curves, 0.0)
@@ -73,13 +74,19 @@ class StructuredGaussianNPE(nn.Module):
         fusion = fusion.sum(dim=-2) / self.pooling_scale
         signal = self.aggregator(representations)
         mean = self.mean_head(torch.cat((signal, fusion, noise, metadata), dim=-1))
+        return mean, noise
 
+    def forward(self, representations, metadata, *, curves, mask=None) -> MultivariateNormal:
+        mean, noise = self.mean_and_noise(representations, metadata, curves=curves, mask=mask)
         d1, offdiag, d2 = self.precision_head(noise).unbind(dim=-1)
         factor = torch.stack((
             torch.stack((F.softplus(d1), torch.zeros_like(d1)), dim=-1),
             torch.stack((offdiag, F.softplus(d2)), dim=-1),
         ), dim=-2)
         if self.scale_precision_by_noise:
+            sigma = curves[..., 2]
+            if mask is not None:
+                sigma = torch.where(mask, sigma, 0.0)
             count = sigma.shape[-1] if mask is None else mask.sum(dim=-1).clamp_min(1)
             mean_variance = sigma.square().sum(dim=-1) / count
             rms_sigma = mean_variance.clamp_min(self.sigma_floor**2).sqrt()

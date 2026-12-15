@@ -141,6 +141,23 @@ low-dimensional problems with bounded parameter support.
 
 Reference posteriors need not be Gaussian.
 
+### Stochastic LPV
+
+`stochastic_lpv.StochasticLPVSimulator` models two independently driven damped
+oscillators, an Ornstein–Uhlenbeck background, a fixed magnitude baseline and
+heteroscedastic measurement noise. It draws from their combined Gaussian
+covariance directly at the observed timestamps.
+
+The uniform prior assigns equal mass to the ordered rows of `theta_grid`.
+Each row stores period and coherence in days. Period is the outer axis and
+coherence divided by period is the inner axis. `reference_posterior(curve)`
+returns one probability per grid row. `reference_log_probs(curves)` returns
+the corresponding batched log probabilities.
+
+The period range, coherence range, component amplitudes and observing design
+are configurable assumptions in `StochasticLPVConfig`. The observing design
+uses synthetic gaps and uncertainties.
+
 ## Step 4 — Validate the simulator
 
 Verify:

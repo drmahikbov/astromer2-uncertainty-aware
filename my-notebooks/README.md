@@ -35,3 +35,10 @@ Launch Jupyter using an environment with Jupyter installed, then select the kern
 | [08 · Gamma aggregation and NPE](08_gamma_training.ipynb) | The `npe_train.npz` and `npe_val.npz` **exported by 07** under `representations/periodic_v1/<VARIANT>/` | Model and metrics under `weights/npe/periodic_v1/<VARIANT>/gaussian/`. |
 
 Use the same `VARIANT` in 07 and 08. Run 07 with `DEBUG = False` to export the full splits. Its separate `debug_npe.npz` export has 100 curves because its source is the 100-curve `debug.npz`. Notebook 08 still reads the train and validation exports when its own debug setting is enabled.
+
+For the stochastic LPV experiment, [15 · Stochastic posterior evaluation](15_stochastic_posterior.ipynb)
+compares the categorical and lag-aware NPEs for M0-STOCHASTIC and M1-STOCHASTIC-SIGMA.
+[16 · Continuous stochastic LPV posteriors](16_stochastic_mixture.ipynb)
+compares four-component mixture heads on fresh continuous prior draws and plots
+the ten best and ten worst posterior fits against a numerical reference.
+See the [experiment instructions](../experiments/stochastic_lpv/README.md) for the training and export commands.
