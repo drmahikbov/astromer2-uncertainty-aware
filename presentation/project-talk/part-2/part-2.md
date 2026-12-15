@@ -477,7 +477,7 @@ const curve=([a,b],r,base,pred=false)=>Array.from({length:4*(b-a)+1},(_,k)=>{
 **Sources**
 
 - Project examples in docs/noisy-sine-forecasting.md and experiments/patchtst/run.py. The single-channel squared losses illustrate the two tasks. The curves are synthetic and illustrate model outputs.
-- ASTROMER notebooks 04 and 10. The diagram describes the intended masking objective. Part V tests whether M0 actually hid its targets. The reconstruction scores later in the deck use RMSE.
+- ASTROMER notebooks 04 and 10. The diagram describes the intended masking objective. The later masking experiment tests whether M0 actually hid its targets. The reconstruction scores later in the deck use RMSE.
 - The encoder parameters are θ and the head parameters are φ. The next section uses θ for the simulator coefficients.
 -->
 

@@ -2,7 +2,7 @@
 class: astromer-ii enc-app enc-pos
 ---
 
-<div class="enc-apptag">Appendix 1 of 6</div>
+<div class="enc-apptag">Appendix 1 of 14</div>
 
 # How does a vector encode position?
 
@@ -55,7 +55,7 @@ const wave = (fn,rate) => Array.from({length:201},(_,i)=>[86+3.4*i,-22*fn(rate*i
 class: astromer-ii enc-app enc-heads
 ---
 
-<div class="enc-apptag">Appendix 2 of 6</div>
+<div class="enc-apptag">Appendix 2 of 14</div>
 
 # What does multi-head attention add?
 
@@ -100,7 +100,7 @@ const headWeights = [[.04,.60,.08,.04,.24],[.05,.17,.08,.08,.62]]
 class: astromer-ii enc-app enc-norm
 ---
 
-<div class="enc-apptag">Appendix 3 of 6</div>
+<div class="enc-apptag">Appendix 3 of 14</div>
 
 # Where does layer normalisation go?
 
@@ -161,7 +161,7 @@ We learn **scale** $\gamma_k$ and **offset** $\beta_k$ per feature. $\varepsilon
 class: astromer-ii enc-app enc-act
 ---
 
-<div class="enc-apptag">Appendix 4 of 6</div>
+<div class="enc-apptag">Appendix 4 of 14</div>
 
 # Which activation goes between the linear maps?
 
@@ -242,7 +242,7 @@ const activationCurve = fn=>Array.from({length:121},(_,j)=>[36*(j/20-3),-30*fn(j
 class: astromer-ii enc-app enc-pool
 ---
 
-<div class="enc-apptag">Appendix 5 of 6</div>
+<div class="enc-apptag">Appendix 5 of 14</div>
 
 # How do we summarise a sequence?
 
@@ -260,27 +260,23 @@ $$
 a_i=\frac{\exp g(\mathbf h_i)}{\sum_j\exp g(\mathbf h_j)}
 $$
 
-**M0 averages token vectors** at each depth, then learns a weighted average of the seven depth summaries. The pooled vector $\mathbf z$ has 256 features.
-
 <!--
 **Notes**
 
 - Averaging discards the explicit token axis. The token features themselves can already carry position information. Exclude padding from averages and attention scores.
 - Flattening preserves all entries. A fixed-width head then needs a fixed number of slots. A learned weighted average can handle different sequence lengths but still compresses the sequence.
-- The example in the table scores individual tokens. M0 learns seven global depth weights, shared by all stars, after taking the mean at each depth. These two operations act on different axes.
 
 
 **Sources**
 
 - Lin et al., [A Structured Self-Attentive Sentence Embedding](https://arxiv.org/abs/1703.03130), §2, single attention vector. Nie et al., [A Time Series is Worth 64 Words](https://arxiv.org/abs/2211.14730), §3, flattening head.
-- ASTROMER project files lightcurve_npe/encoder/extractor.py and lightcurve_npe/posterior/aggregator.py.
 -->
 
 ---
 class: astromer-ii enc-app enc-patches
 ---
 
-<div class="enc-apptag">Appendix 6 of 6</div>
+<div class="enc-apptag">Appendix 6 of 14</div>
 
 # How does patching turn samples into tokens?
 
@@ -306,13 +302,6 @@ $$
     <text x="66" y="163" class="enc-vector">x<tspan>{{j+1}}</tspan></text>
   </g>
 </svg>
-<div class="enc-patch-math">
-
-Example with $P=12$, $\mathbf q_6=\mathbf x_6$ and $\mathbf k_j=\mathbf x_j$
-
-$\displaystyle\alpha_{6j}=\operatorname{softmax}_{j<6}\!\left(\frac{\mathbf x_6^\top\mathbf x_j}{\sqrt{12}}\right)$
-
-</div>
 
 <script setup>
 const patches=[
