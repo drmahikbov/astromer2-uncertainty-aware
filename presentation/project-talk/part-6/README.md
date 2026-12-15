@@ -1,6 +1,6 @@
 # Part V · Uncertainty-Aware Time-Series Forecasting
 
-The main slides run from 36 to 42. Use the right arrow to advance the derivation on slide 37, the benchmark on slide 39 and the sampler diagnostic on slide 40. Slide 43 opens the appendix. The proof of sufficiency spans slides 51–52. The last three slides show the posterior with one, two and three free parameters.
+The main slides run from 36 to 42. Use the right arrow to advance the derivation on slide 37, the benchmark on slide 39 and the sampler diagnostic on slide 40. Slide 43 opens the appendix. The proof of sufficiency spans slides 51–52. Slides 55–57 show the posterior with one, two and three free parameters.
 
 ## Data and figures
 
@@ -15,6 +15,7 @@ The main experiment is `h7_std1_v20_n8192`. A two-layer, single-head encoder wit
 | 41 | Figure 1 of *Uncertainty Is All You Need*, in raw MSE units. Its estimator subtracts the Bayes forecast’s empirical test MSE from each model’s empirical test MSE. Both that estimator and the one on slide 39 target the same population excess risk. Multiply the means and pointwise 90% confidence limits in results/patchtst/paper_20261205/report/figure-1.csv by 0.5. |
 | 42 | The vector figure reproduces Figure 2 of the report. |
 | 55–57 | All use the same 30 measurements from test window 1823 in sigma_009.npz at variance 18/19. Only the frequency varies in the original model. The additional independent priors are uniform on [0, 2] for amplitude and [−π, π) for phase. These are illustrative extensions of the model. The 3D level set is at 30% of maximum joint density. |
+| 58 | Conditional UAA, validation window 7764, seed 5 at variance 10/19. The four plots use the original sampler comparison data in figures/sampler.json. The two histories use different vertical scales. |
 
 The main runs are under results/noisy_sine_forecasting/h7_std1_v20_n8192/main. The report script in theory/notes/paper_dec05/analyze.py selects rows in visualization/plots/patchtst/paper/sine_forecasts.csv. Standard, Conditional UAA and Oracle UAA come from the archive. Auxiliary UAA comes from the transfer runs.
 

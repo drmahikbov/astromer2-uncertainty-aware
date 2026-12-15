@@ -2,7 +2,7 @@
 class: astromer-ii enc-app enc-pos
 ---
 
-<div class="enc-apptag">Appendix 1 of 14</div>
+<div class="enc-apptag">Appendix 1 of 15</div>
 
 # How does a vector encode position?
 
@@ -55,7 +55,7 @@ const wave = (fn,rate) => Array.from({length:201},(_,i)=>[86+3.4*i,-22*fn(rate*i
 class: astromer-ii enc-app enc-heads
 ---
 
-<div class="enc-apptag">Appendix 2 of 14</div>
+<div class="enc-apptag">Appendix 2 of 15</div>
 
 # What does multi-head attention add?
 
@@ -100,7 +100,7 @@ const headWeights = [[.04,.60,.08,.04,.24],[.05,.17,.08,.08,.62]]
 class: astromer-ii enc-app enc-norm
 ---
 
-<div class="enc-apptag">Appendix 3 of 14</div>
+<div class="enc-apptag">Appendix 3 of 15</div>
 
 # Where does layer normalisation go?
 
@@ -161,7 +161,7 @@ We learn **scale** $\gamma_k$ and **offset** $\beta_k$ per feature. $\varepsilon
 class: astromer-ii enc-app enc-act
 ---
 
-<div class="enc-apptag">Appendix 4 of 14</div>
+<div class="enc-apptag">Appendix 4 of 15</div>
 
 # Which activation goes between the linear maps?
 
@@ -242,7 +242,7 @@ const activationCurve = fn=>Array.from({length:121},(_,j)=>[36*(j/20-3),-30*fn(j
 class: astromer-ii enc-app enc-pool
 ---
 
-<div class="enc-apptag">Appendix 5 of 14</div>
+<div class="enc-apptag">Appendix 5 of 15</div>
 
 # How do we summarise a sequence?
 
@@ -276,7 +276,7 @@ $$
 class: astromer-ii enc-app enc-patches
 ---
 
-<div class="enc-apptag">Appendix 6 of 14</div>
+<div class="enc-apptag">Appendix 6 of 15</div>
 
 # How does patching turn samples into tokens?
 

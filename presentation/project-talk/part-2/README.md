@@ -1,6 +1,6 @@
 # Part II · ASTROMER and neural posterior estimation
 
-Part II opens with “Transformer Encoders for Beginners”. The five teaching slides take about 2 minutes 40 seconds, followed by three slides on neural posterior estimation. The full talk includes fourteen technical appendix slides after Part V.
+Part II opens with “Transformer Encoders for Beginners”. The five teaching slides take about 2 minutes 40 seconds, followed by three slides on neural posterior estimation. The full talk includes fifteen technical appendix slides after Part V.
 
 ## Present
 

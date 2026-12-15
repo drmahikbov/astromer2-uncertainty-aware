@@ -2,7 +2,7 @@
 class: astromer-ii enc-app fc fc-proof
 ---
 
-<div class="enc-apptag">Appendix 7 of 14</div>
+<div class="enc-apptag">Appendix 7 of 15</div>
 
 # Why average forecasts over clean histories?
 
@@ -50,7 +50,7 @@ $$
 class: astromer-ii enc-app fc fc-kl
 ---
 
-<div class="enc-apptag">Appendix 8 of 14</div>
+<div class="enc-apptag">Appendix 8 of 15</div>
 
 # Does the mean history determine the posterior?
 
@@ -97,7 +97,7 @@ $$
 class: astromer-ii enc-app fc fc-kl fc-symmetry
 ---
 
-<div class="enc-apptag">Appendix 9 of 14</div>
+<div class="enc-apptag">Appendix 9 of 15</div>
 
 # Equal mean histories imply equal posteriors
 
@@ -143,7 +143,7 @@ If $\mathbf m(\mathbf y)=\mathbf m(\mathbf y')$, both divergences vanish, so **t
 class: astromer-ii enc-app fc fc-aux
 ---
 
-<div class="enc-apptag">Appendix 10 of 14</div>
+<div class="enc-apptag">Appendix 10 of 15</div>
 
 # Conditional and auxiliary samplers
 
@@ -188,7 +188,7 @@ The $t_5$ components share a diagonal scale matrix $\Sigma$. Here $d=\dim(\mathb
 class: astromer-ii enc-app fc fc-patch-impl
 ---
 
-<div class="enc-apptag">Appendix 11 of 14</div>
+<div class="enc-apptag">Appendix 11 of 15</div>
 
 # Where does PatchTST average candidates?
 
@@ -229,7 +229,7 @@ The first feed-forward network takes $\bar H$. The next attention layer reuses $
 class: astromer-ii enc-app fc fc-modes
 ---
 
-<div class="enc-apptag">Appendix 12 of 14</div>
+<div class="enc-apptag">Appendix 12 of 15</div>
 
 # Several frequencies fit the same observations
 
@@ -261,7 +261,7 @@ import FrequencyPosterior from '/part-6/FrequencyPosterior.vue'
 class: astromer-ii enc-app fc fc-modes
 ---
 
-<div class="enc-apptag">Appendix 13 of 14</div>
+<div class="enc-apptag">Appendix 13 of 15</div>
 
 # What changes when amplitude can vary?
 
@@ -286,7 +286,7 @@ Keep the same observations and frequency prior. Give amplitude an independent un
 class: astromer-ii enc-app fc fc-modes fc-volume
 ---
 
-<div class="enc-apptag">Appendix 14 of 14</div>
+<div class="enc-apptag">Appendix 14 of 15</div>
 
 # The joint posterior with unknown phase
 
@@ -319,4 +319,32 @@ A grid with $m$ points per parameter now needs $m^3$ evaluations.
 **Sources**
 
 - figures/modes3d.py, same noisy-sine window 1823. The independent phase and amplitude priors are illustrative extensions for these plots.
+-->
+
+---
+class: astromer-ii enc-app fc fc-sampler-example
+---
+
+<div class="enc-apptag">Appendix 15 of 15</div>
+
+# What does the conditional sampler learn?
+
+<SamplerComparison />
+
+<script setup>
+import SamplerComparison from '/part-6/SamplerComparison.vue'
+</script>
+
+<!--
+**Notes**
+
+- Conditional UAA, validation window 7764, noise variance 10/19, seed 5. The two history panels use different vertical scales. Thin curves show the 16 candidates, with opacity proportional to their weight. The shaded band spans the pointwise 5th and 95th posterior percentiles.
+- The initial state was reconstructed from the original seed. The trained state uses the checkpoint selected at epoch 11. Mean squared deviation from the Bayes forecast fell from 0.681 to 0.029 across seven leads.
+- The squared Wasserstein distance separates into the squared distance between the two mean histories and the transport cost between the centred distributions. The mean shift accounts for 95.7% of the trained cost in this example. Forecast training can reward useful features even when the candidate histories leave the physical signal range.
+
+
+**Sources**
+
+- Original sampler-comparison.png and its underlying sampler-data.npz in presentation/sampler-review. The slide uses the values bundled in figures/sampler.json.
+- results/noisy_sine_forecasting/h7_std1_v20_n8192/main/level_05_seed_05/sigma_005/conditional_uaa_seed_5, checkpoint and validation diagnostics.
 -->
