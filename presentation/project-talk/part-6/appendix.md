@@ -237,7 +237,7 @@ $X_j=\sin(2\pi f t_j)$ with $f\sim\mathcal N(1.5,1^2)$ truncated to $[0,3]$ Hz a
 
 <FrequencyPosterior />
 
-A dense grid resolves the three main peaks. A single Hamiltonian Monte Carlo chain can miss modes separated by low-density regions.
+MCMC methods can suffer from **mode trapping**. A chain may stay near one peak and miss others separated by low-density regions.
 
 <script setup>
 import FrequencyPosterior from '/part-6/FrequencyPosterior.vue'
@@ -248,13 +248,13 @@ import FrequencyPosterior from '/part-6/FrequencyPosterior.vue'
 
 - These are the same 30 measurements in every row. Each coloured curve uses the frequency of the corresponding peak on the right. Amplitude is one and phase is zero. The prior and observation noise stay fixed for the next two plots.
 - This is a different test history from the one in the main talk. It illustrates a multimodal posterior. It does not measure how often multimodality occurs.
-- Deterministic quadrature can cover this bounded one-dimensional interval at high resolution. HMC trajectories may have difficulty crossing low-density regions. No sampling comparison was run for this figure. This concern is specific to mixing between modes, and does not apply to every Monte Carlo method.
+- A dense grid covers the full frequency interval. An MCMC chain that rarely moves between modes can misrepresent their relative probability masses. This figure illustrates the posterior shape. We did not benchmark sampling algorithms here.
 
 
 **Sources**
 
 - data/datasets/noisy_sine_forecasting/h7_std1_v20_n8192/sigma_009.npz, window 1823, first 30 observations. The time step is 0.1 seconds. The frequency posterior uses 12,001 grid points and trapezoidal normalisation. See figures/modes.py.
-- [Stan User’s Guide, Problematic Posteriors](https://mc-stan.org/docs/stan-users-guide/problematic-posteriors.html), discussion of HMC transitions between modes.
+- [Stan User’s Guide, Problematic Posteriors](https://mc-stan.org/docs/stan-users-guide/problematic-posteriors.html), discussion of transitions between modes.
 -->
 
 ---
@@ -267,15 +267,13 @@ class: astromer-ii enc-app fc fc-modes
 
 Keep the same observations and frequency prior. Give amplitude an independent uniform prior $A\sim\mathcal U(0,2)$ in $X_j=A\sin(2\pi f t_j)$.
 
-<img class="fc-heatmap" src="./figures/modes2d.png" alt="Joint posterior over frequency and amplitude. Three high-density regions lie near amplitude 0.5. The dashed line at amplitude one is the previous model."/>
-
-The peaks lie near $A=0.5$. The dashed line marks the original model with $A=1$.
+<img class="fc-heatmap" src="./figures/modes2d.png" alt="Joint posterior over frequency and amplitude. Three high-density regions lie near amplitude 0.5."/>
 
 <!--
 **Notes**
 
 - This is an illustrative extension of the sine model. We still use 30 observations and independent Gaussian errors of variance 18/19. Frequency has the truncated normal prior from the previous slide. The phase is fixed at zero.
-- Colour shows the joint posterior density divided by its maximum. Contours mark 30%, 60% and 90% of peak density. Restricting the plot to the horizontal slice at A = 1, then renormalising, recovers the previous frequency density.
+- Colour shows the joint posterior density divided by its maximum. Contours mark 30%, 60% and 90% of peak density.
 - Freeing the amplitude changes which combinations of parameters fit these data. The signal used to simulate this example still has amplitude one.
 
 
