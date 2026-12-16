@@ -23,16 +23,20 @@ class StructuredNPESplit:
 def load_structured_split(
     representation_path: str | Path,
     source_path: str | Path | None = None,
+    *,
+    variant: str = "M0",
 ) -> StructuredNPESplit:
-    """Load an M0 export and verify its row mapping against the raw split.
+    """Load a periodic export and verify its row mapping against the raw split.
 
     Pass source_path explicitly when moving an export between workspaces.
     """
     with np.load(representation_path, allow_pickle=False) as export:
         source = Path(source_path if source_path is not None else str(export["source_dataset"]))
         provenance = json.loads(str(export["provenance"]))
-        if provenance["uncertainty_conditioned"] or provenance["artificial_masking"]:
-            raise ValueError("Expected an unmasked M0 representation export.")
+        if (provenance.get("variant", "M0") != variant
+                or provenance["uncertainty_conditioned"] != (variant != "M0")
+                or provenance["artificial_masking"]):
+            raise ValueError(f"Expected an unmasked {variant} representation export.")
 
         raw = load_dataset(source)
         raw_curves = raw["curves"]
@@ -44,7 +48,7 @@ def load_structured_split(
         pooled = export["pooled"]
         metadata = export["means"][:, :2]
         if pooled.shape != (n, 7, 256) or metadata.shape != (n, 2):
-            raise ValueError("Unexpected M0 representation or metadata shape.")
+            raise ValueError(f"Unexpected {variant} representation or metadata shape.")
         if raw_curves.ndim != 3 or raw_curves.shape[-1] != 3:
             raise ValueError("Expected raw curves in time, magnitude, sigma order.")
         curves = raw_curves[index]

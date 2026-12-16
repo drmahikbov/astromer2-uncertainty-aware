@@ -4,6 +4,7 @@ import hashlib
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from time import monotonic
 
 import numpy as np
 
@@ -34,6 +35,8 @@ def export_split(extractor, source, destination, *, limit=None, batch_size=32):
     with TemporaryDirectory(dir=destination.parent) as directory:
         staging = Path(directory) / "split"
         staging.mkdir()
+        start = monotonic()
+        completed = 0
         for index, mask, embeddings, times, sigmas in extractor.iter_final_layer(
             curves, batch_size=batch_size
         ):
@@ -53,6 +56,9 @@ def export_split(extractor, source, destination, *, limit=None, batch_size=32):
             observation[index] = np.stack((times, sigmas), axis=-1)
             valid[index] = mask
             seen[index] = True
+            completed += len(index)
+            if completed == batch_size * 10 or completed % (batch_size * 100) == 0 or completed == len(curves):
+                print(f"{source.stem} {completed}/{len(curves)} in {monotonic()-start:.1f}s", flush=True)
         if not seen.all():
             raise ValueError("Missing curve from the encoder stream.")
         stored.flush()

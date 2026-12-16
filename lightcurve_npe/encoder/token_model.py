@@ -4,6 +4,7 @@ from src.layers.input import AddMSKToken
 from src.models.astromer_1 import CustomModel, build_input
 
 from .model_utils import load_pretrained_model
+from .variants.bayesian_gating import BayesianGatedEncoder
 from .variants.uncertainty_embedding import build_m1_encoder
 
 
@@ -13,10 +14,10 @@ def build_token_model(
     variant: str,
     example_inputs=None,
 ):
-    """Construct M0-T or M1 from the original pretrained checkpoint."""
+    """Construct M0-T, M1 or M2 from the original pretrained checkpoint."""
 
-    if variant not in ("M0-T", "M1"):
-        raise ValueError("Expected M0-T or M1.")
+    if variant not in ("M0-T", "M1", "M2"):
+        raise ValueError("Expected M0-T, M1 or M2.")
 
     if variant == "M1" and example_inputs is None:
         raise ValueError(
@@ -50,8 +51,7 @@ def build_token_model(
     # Original pretrained encoder.
     encoder = donor.get_layer("encoder")
 
-    # M1 introduces the uncertainty embedding.
-    if variant == "M1":
+    if variant in ("M1", "M2"):
 
         uncertainties = tf.keras.Input(
             shape=(window_size, 1),
@@ -65,10 +65,10 @@ def build_token_model(
             "uncertainties": uncertainties,
         }
 
-        encoder = build_m1_encoder(
-            source=encoder,
-            example_inputs=example_inputs,
-        )
+        if variant == "M1":
+            encoder = build_m1_encoder(source=encoder, example_inputs=example_inputs)
+        else:
+            encoder = BayesianGatedEncoder(source=encoder)
 
     # Original pretrained reconstruction decoder.
     decoder = donor.get_layer("regression")

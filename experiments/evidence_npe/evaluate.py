@@ -18,18 +18,23 @@ BASELINE_WEIGHTS = ROOT / "weights/npe/periodic_v1/M0"
 BASELINE_REP = ROOT / "representations/periodic_v1/M0"
 
 
-def baseline_predictions(rows, device, *, selection_size, batch_size, seed):
-    split = load_structured_split(BASELINE_REP / "npe_val.npz", RAW / "npe_val.npz")
-    with np.load(BASELINE_REP / "npe_val.npz", allow_pickle=False) as data:
+def baseline_predictions(rows, device, *, selection_size, batch_size, seed, encoder="M0",
+                         encoder_signature=None):
+    representation = BASELINE_REP.parent / encoder / "npe_val.npz"
+    weights = BASELINE_WEIGHTS.parent / encoder
+    split = load_structured_split(representation, RAW / "npe_val.npz", variant=encoder)
+    if encoder_signature is not None and split.encoder_signature != encoder_signature:
+        raise ValueError(f"{encoder} pooled summaries and final tokens use different checkpoints.")
+    with np.load(representation, allow_pickle=False) as data:
         index = data["curve_index"]
         np.testing.assert_array_equal(np.sort(index[:selection_size]), np.arange(selection_size))
     inverse_index = np.argsort(index)
     for name, klass, path in (
-        ("M0 Gaussian", GaussianNPE, f"gaussian/seed_{seed}/model.pt"),
+        (f"{encoder} Gaussian", GaussianNPE, f"gaussian/seed_{seed}/model.pt"),
         ("Structured", StructuredGaussianNPE,
          f"structured_mean_fusion_rms_precision/seed_{seed}_epochs_100/model.pt"),
     ):
-        checkpoint = torch.load(BASELINE_WEIGHTS / path, map_location="cpu", weights_only=True)
+        checkpoint = torch.load(weights / path, map_location="cpu", weights_only=True)
         if (checkpoint["encoder_sha256"] != split.encoder_signature
                 or checkpoint["validation_samples"] != selection_size):
             raise ValueError(f"Incompatible baseline checkpoint at {path}.")
@@ -168,16 +173,19 @@ def evaluate(model, selected, split, output, *, device, selection_size, batch_si
     phase_quartiles = phase_concentration.argsort(stable=True).tensor_split(4)
     label = ("Radius-bounded Evidence" if selected["architecture"] == "RadiusBoundedEvidenceGaussianNPE"
              else "Evidence")
+    encoder = split.provenance.get("variant", "M0")
     predictions = {
         label: predict_evidence(model, split, rows, batch_size, device),
         **dict(baseline_predictions(
-            rows, device, selection_size=selection_size, batch_size=batch_size, seed=seed
+            rows, device, selection_size=selection_size, batch_size=batch_size, seed=seed,
+            encoder=encoder, encoder_signature=split.provenance["checkpoint_sha256"],
         )),
     }
     if original is not None:
         predictions["Original Evidence"] = predict_evidence(original, split, rows, batch_size, device)
     curve_kl = {}
-    result = dict(best_epoch=selected["best_epoch"], best_val_nll=selected["best_val_loss"],
+    result = dict(encoder=encoder, protocol=selected["protocol"],
+                  best_epoch=selected["best_epoch"], best_val_nll=selected["best_val_loss"],
                   evaluation_samples=len(rows), models={})
     arrays = {"curve_index": rows.numpy(), "mean_sigma": noise.numpy(), "theta": truth.numpy(),
               "phase_concentration": phase_concentration.numpy(),

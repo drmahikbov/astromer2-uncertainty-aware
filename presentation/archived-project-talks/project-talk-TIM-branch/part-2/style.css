@@ -1,0 +1,216 @@
+@import '@fontsource/inter/400.css';
+@import '@fontsource/inter/600.css';
+@import '@fontsource/inter/700.css';
+
+.slidev-layout.astromer-ii {
+  padding: 38px 54px;
+  font-size: 20px;
+  font-family: Inter, sans-serif;
+  color: #18384c;
+  line-height: 1.4;
+  background: white;
+}
+.slidev-layout.astromer-ii h1 {
+  color: #123b58;
+  font-size: 36px;
+  line-height: 1.15;
+  letter-spacing: -.035em;
+  font-weight: 650;
+  margin: 0 0 18px;
+}
+.slidev-layout.astromer-ii h3 {
+  color:#123b58;
+  margin: 16px 0 8px;
+  font-size:22px;
+  font-weight:600;
+  line-height:1.25;
+}
+.slidev-layout.astromer-ii p {
+  line-height:1.4;
+  margin: 12px 0;
+  opacity:1;
+}
+.astromer-ii .katex {font-size:1.12em}
+.astromer-ii .katex-display {font-size: 22px; margin: 22px 0;}
+.astromer-ii .katex-display>.katex {overflow:visible}
+.astromer-ii strong {font-weight:600; color:#006e70}
+.astromer-ii img {display:block; object-fit:contain;}
+.astromer-ii .curve {width:97%; margin:14px auto 16px}
+.astromer-ii.observation .katex-display {margin-top:19px; font-size:24px}
+.astromer-ii .toy-caption {color:#123b58;font-weight:600;margin:19px 0 7px}
+.slidev-layout.astromer-ii table {width:100%; margin:0;font-size:19px; border-collapse:collapse}
+.slidev-layout.astromer-ii tr {border-bottom:1px solid #cbd9e2}
+.slidev-layout.astromer-ii th,.slidev-layout.astromer-ii td {padding:7px 12px; line-height:1.25;}
+.slidev-layout.astromer-ii th {font-weight:600;color:#123b58; font-size:18px}
+.slidev-layout.astromer-ii th:first-child,.slidev-layout.astromer-ii td:first-child {padding-left:0}
+.astromer-ii.attend th:not(:first-child),.astromer-ii.attend td:not(:first-child){text-align:right}
+.astromer-ii.attend td:last-child {color:#007776}
+.astromer-ii.attend .katex-display {margin:17px 0 18px; font-size:20.5px}
+.astromer-ii.pooling .katex-display {margin:16px 0 8px;font-size:20.5px}
+.astromer-ii .heat {width:88%; margin:0 auto}
+.astromer-ii.aggregate .katex-display {margin:14px 0 3px}
+.astromer-ii .weights {width:92%;margin:0 auto 7px}
+.astromer-ii .split {display:grid;grid-template-columns: 1.12fr 1fr; align-items:center;column-gap:26px;margin-top:18px}
+.astromer-ii .split p {font-size:19px;margin:9px 0;line-height:1.38}
+.astromer-ii .gauss {width:320px;margin:0 auto 4px}
+.astromer-ii .fig-note {font-size:15.5px;color:#425c71;text-align:center}
+.astromer-ii.density .katex-display {font-size:22px;margin:12px 0 0}
+.astromer-ii .loss-example {margin:25px 0 30px}
+.astromer-ii.training .katex-display {margin:22px 0;font-size:27px}
+.astromer-ii.training table {margin-top:26px}
+.slidev-layout.astromer-ii.training th,.slidev-layout.astromer-ii.training td{padding-top:12px;padding-bottom:12px;text-align:left}
+.astromer-ii.training td:first-child {width:47%}
+.astromer-ii .compare {display:grid;grid-template-columns:498px 1fr;column-gap:36px;align-items:center;margin:16px 0 14px}
+.astromer-ii .panel-view {overflow:hidden;width:498px;height:338px;position:relative;}
+.astromer-ii .panel-source {position:absolute;top:-109px;left:-501px;width:1348px;max-width:none;height:auto;}
+.astromer-ii .explain p {margin:21px 0}
+.astromer-ii .explain span.blue {color:#1f77b4;font-weight:600}
+.astromer-ii .explain span.black {color:#111;font-weight:600}
+.astromer-ii .explain span.red {color:#c92424;font-weight:600}
+
+.astromer-ii.query p {margin:23px 0}
+.astromer-ii.query .katex-display {margin:32px 0;font-size:22px}
+
+/* Transformer primer. Keep styles local to the new slides. */
+.astromer-ii[class*="enc-"] {
+  --ink: #123b58;
+  --teal: #006e70;
+  --rust: #b74817;
+  --quiet: #425f73;
+  --rule: #cad9e1;
+  letter-spacing: 0;
+}
+
+.slidev-layout.astromer-ii[class*="enc-"] {padding-inline:42px}
+.astromer-ii[class*="enc-"] h1 {font-size:38px;margin-bottom:14px}
+.enc-intro-copy {position:absolute;left:7.6%;top:29%}
+.astromer-ii.enc-intro .enc-part {font-size:26px;line-height:1.3;color:var(--teal);font-weight:600;margin-bottom:14px}
+.astromer-ii.enc-intro h1 {font-size:60px;line-height:1.075;font-weight:700;margin:0}
+.enc-layers {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+@media screen and (prefers-reduced-motion:no-preference) {
+  .enc-animate .enc-plane {animation:enc-rise 1.184s ease-in-out var(--delay) both}
+  .enc-animate .enc-traces {animation:enc-fade 1.184s ease-in-out var(--delay) both}
+}
+@keyframes enc-rise {
+  from {opacity:0;transform:translateY(46px)}
+  to {opacity:1;transform:translateY(0)}
+}
+@keyframes enc-fade {from {opacity:0} to {opacity:1}}
+.astromer-ii.enc-why {font-size:22px}
+/* Keep colour semantics within each diagram consistent with its equations. */
+.enc-reference {display:grid;grid-template-columns:250px 1fr;gap:42px;align-items:center;margin:0 0 9px}
+/* The three drawings share a single square illustration sheet. */
+.enc-ball,.enc-scene {background:url('/figures/encoders/dachshund-cartoon.png') no-repeat}
+.enc-ball {position:relative;height:108px;background-size:324px auto;background-position:-15px -3px}
+.enc-ball sup {position:absolute;right:3px;top:5px;font-size:14px;color:var(--quiet)}
+.enc-credit {position:absolute;left:82px;bottom:19px;font-size:14px;line-height:1.3;color:var(--quiet)}
+.enc-credit sup {margin-right:3px}
+.enc-credit a {color:inherit;text-decoration:underline;text-decoration-color:#9ab1bf;text-underline-offset:2px;border:0}
+.enc-credit a:hover {color:var(--teal)}
+.enc-pronouns {display:grid;align-items:center;font-size:24px;line-height:1.68}
+.enc-pronouns>div {grid-area:1/1}
+.enc-pronouns b,.enc-pair b {color:#674196;font-weight:600}
+.enc-pronouns .enc-brown {color:#9d461e}
+.enc-pair {display:grid;grid-template-columns:1fr 1fr;gap:36px;border-top:1px solid var(--rule);padding-top:9px;text-align:center;font-size:22px}
+.enc-scene {height:109px;background-size:360px auto;background-position:center -126px}
+.enc-pair>div+div .enc-scene {background-position:center -243px}
+.enc-equiv {font-size:20px;margin-top:14px}
+.astromer-ii.enc-why .katex-display {font-size:21px;margin:11px 0 0}
+.enc-equiv strong {color:var(--ink)}
+.enc-diagram {width:100%;display:block;fill:var(--ink);text-anchor:middle;font:17px Inter,sans-serif}
+.enc-diagram .emath {font:italic 20px 'Times New Roman',serif}
+.enc-diagram .enc-vector {font:700 20px KaTeX_Main,'Times New Roman',serif}
+.enc-vector>tspan {font-size:.7em;font-weight:400;baseline-shift:-.23em}
+.enc-wire,.enc-branch,.enc-skip {stroke:#849aa9;stroke-width:1.45;fill:none;stroke-linejoin:round}
+.enc-branch {stroke:#8866ad}
+.enc-skip {stroke:#466679}
+.enc-purple {fill:#f5f0fa;stroke:#9677b8}
+.enc-teal {fill:#e7f5f2;stroke:#40968c}
+.enc-orange {fill:#fff6ec;stroke:#d29965}
+.enc-blue {fill:#eaf3fa;stroke:#6d9cc0}
+.enc-grey {fill:#f5f8fa;stroke:#aebfca}
+.enc-query-text {fill:#674196;font-weight:600}
+.enc-value-text {fill:#006e70;font-weight:600}
+.enc-key-text {fill:#a54a16}
+.enc-weight-text {fill:#2567a1;font-weight:600;font-variant-numeric:tabular-nums;font-size:18px}
+.enc-caption-text {fill:#476274;font-size:17px}
+.enc-label {color:var(--ink);font-weight:600;font-size:21px}
+.enc-small,.enc-sub {color:var(--quiet);font-size:18px;line-height:1.3}
+.enc-map {display:grid;grid-template-columns:390px 1fr;gap:28px;align-items:start;margin-top:20px}
+.enc-small {text-align:center;margin-top:10px}
+.enc-equations {display:flex;flex-direction:column;justify-content:space-between;height:398px;padding-top:2px}
+.astromer-ii.enc-attn .katex-display {font-size:21px;margin:9px 0 0}
+.astromer-ii.enc-attn .enc-equations>div:first-child .katex-display {font-size:20px}
+.astromer-ii .enc-dimensions p {font-size:18px;margin:12px 0 0;text-align:center}
+.enc-architecture {display:grid;grid-template-columns:350px 1fr;column-gap:54px}
+.enc-block-token {font-size:15.5px}
+/* Align equations with the six nodes in the 350 × 406 flow chart. */
+.enc-algebra {display:grid;grid-template-rows:100px 58px 48px 67px 38px 79px;align-items:center;padding-top:16px}
+.enc-algebra>div:last-child {padding-top:16px}
+.astromer-ii .enc-algebra p {margin:0;font-size:24px}
+.astromer-ii.enc-series h1 {font-size:31px}
+.astromer-ii.enc-series,.enc-series .enc-label {font-size:24px}
+.enc-domain-pair {margin-top:18px}
+.enc-language,.enc-measurements {display:grid;grid-template-columns:160px 1fr;align-items:center}
+.enc-language {padding:0 0 17px;border-bottom:1px solid var(--rule)}
+.enc-measurements {padding-top:18px}
+.enc-language text {font-size:26px}
+.enc-domain-pair .enc-vector {font-size:26px}
+.enc-domain-pair .enc-vector>tspan {font-family:KaTeX_Math,'Times New Roman',serif;font-style:italic}
+.enc-domain-pair .enc-axis {font-size:18px;fill:var(--quiet)}
+.enc-match-text {font-weight:600;fill:#a54a16}
+.enc-link {stroke:#674196;stroke-width:2.2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.astromer-ii.enc-patches .katex-display {margin:22px 0 28px}
+.enc-curve {margin:0 0 11px}
+.astromer-ii.enc-learn h1 {margin-bottom:17px}
+.enc-objectives,.enc-mse {display:grid;grid-template-columns:1fr 1fr;gap:44px;text-align:center}
+.enc-task {opacity:0;transition:opacity .16s ease}
+.enc-task.enc-show {opacity:1}
+.enc-task .enc-label {font-size:24px}
+.enc-task .enc-sub {font-size:20px;margin:0 0 7px}
+.enc-task .enc-diagram {font-size:18px}
+.enc-diagram .enc-mask {font:italic 22px Georgia,serif;fill:#476274}
+.enc-legend {position:absolute;right:82px;top:58px;display:flex;align-items:center;gap:6px;font-size:18px;color:var(--quiet)}
+.enc-legend i {width:22px;border-top:2.6px solid #58758a}
+.enc-legend i:nth-child(2) {border-color:#2567a1;margin-left:8px}
+.enc-legend i:nth-child(3) {border-top:2.6px dashed #bc4b12;margin-left:8px}
+.astromer-ii .enc-mse p {margin:5px 0 0;font-size:20px}
+.astromer-ii .enc-mse .katex-display {font-size:24px;margin:8px 0 0}
+
+
+/* Technical appendix. */
+.enc-apptag {color:var(--teal);font-size:18px;font-weight:600;margin:0 0 6px}
+.astromer-ii.enc-app h1 {font-size:36px;margin-bottom:12px}
+.astromer-ii.enc-app {font-size:21px}
+.astromer-ii.enc-app .katex-display {margin:16px 0;font-size:23px}
+.astromer-ii.enc-app>p {margin:10px 0}
+.astromer-ii.enc-app>p:last-child {margin-bottom:0}
+.enc-app svg {font-family:Inter,sans-serif;font-size:18px;display:block}
+.enc-plot-key {display:flex;align-items:center;gap:24px;font-size:19px}
+.enc-plot-key b,.enc-outputs {color:var(--rust);font-weight:600}
+.enc-plot-key span {margin-left:auto;color:var(--quiet);font-size:18px}
+.enc-head-title {font-weight:600;color:var(--ink);font-size:20px;margin-top:22px}
+.enc-heat {display:grid;grid-template-columns:118px repeat(5,1fr);gap:4px;text-align:center;align-items:center;margin:6px 0 22px;font-variant-numeric:tabular-nums}
+.enc-heat>div {padding:5px 0}
+.enc-heat>div:nth-child(6n+1) {text-align:left;font-weight:600;font-size:19px}
+.enc-norms {display:grid;grid-template-columns:1fr 1fr;text-align:center;margin:4px 0 12px;border-bottom:1px solid var(--rule);padding-bottom:2px}
+.astromer-ii.enc-norm .enc-norms h3 {color:var(--teal);margin:5px 0}
+.astromer-ii.enc-norm .enc-norms .katex-display {margin:8px 0;font-size:23px}
+.astromer-ii.enc-norm .enc-norms p {margin:8px 0}
+.astromer-ii.enc-norm .katex-display {font-size:22px;margin:11px 0}
+.enc-acts,.enc-outputs {display:grid;grid-template-columns:repeat(3,1fr);text-align:center}
+.astromer-ii.enc-act h1 {font-size:35px;margin-bottom:9px}
+.astromer-ii.enc-act>p {margin:8px 0;line-height:1.3}
+.astromer-ii .enc-acts h3 {font-size:23px;margin:3px 0}
+.astromer-ii .enc-acts p {margin:2px 0}
+.enc-outputs {font-variant-numeric:tabular-nums;margin:4px 0;font-size:20px}
+.enc-slider {display:flex;align-items:center;justify-content:center;gap:12px;font-size:19px;font-variant-numeric:tabular-nums;margin:5px auto}
+.enc-slider span {width:142px}
+.enc-slider input {width:295px;accent-color:var(--rust);cursor:ew-resize}
+.enc-act-note {text-align:center;font-size:20px}
+.astromer-ii.enc-pool table {font-size:19px;margin:20px 0}
+.astromer-ii.enc-pool :is(th,td) {padding-block:9px}
+.astromer-ii.enc-pool th {font-size:19px;text-align:left}
+.astromer-ii.enc-pool td:first-child {white-space:nowrap;font-weight:600}
+.astromer-ii.enc-pool td:nth-child(2) {width:198px}
+.astromer-ii.enc-pool .katex-display {margin:20px 0;font-size:23px}
