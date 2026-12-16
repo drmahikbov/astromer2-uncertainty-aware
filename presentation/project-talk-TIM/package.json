@@ -1,0 +1,13 @@
+{
+  "name": "astromer2-project-talk",
+  "private": true,
+  "scripts": {
+    "dev": "slidev --open",
+    "build": "slidev build"
+  },
+  "dependencies": {
+    "@fontsource/inter": "5.3.2",
+    "@slidev/cli": "^52.0.0",
+    "@slidev/theme-default": "^0.25.0"
+  }
+}

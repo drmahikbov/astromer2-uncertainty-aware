@@ -1,0 +1,152 @@
+@import './part-2/style.css';
+@import './part-6/style.css';
+
+/* Academic deck: light background, readable type, restrained motion */
+
+:root {
+  --slidev-theme-primary: #1a1a1a;
+  --slidev-code-background: #f4f4f5;
+}
+
+.slidev-layout {
+  color: #18384c;
+  background: white;
+  font-family: Inter, sans-serif;
+  letter-spacing: 0.01em;
+}
+
+/* Keep inline posterior figures in the same Computer Modern family as the TeX exports. */
+.posterior-plot,
+.posterior-plot svg {
+  font-family: KaTeX_Main, "Latin Modern Roman", serif;
+  letter-spacing: 0;
+}
+
+.slidev-layout h1 {
+  font-weight: 600;
+  font-size: 1.85rem;
+  line-height: 1.2;
+  margin-bottom: 0.75rem;
+}
+
+.slidev-layout h2 {
+  font-weight: 600;
+  font-size: 1.35rem;
+  margin-bottom: 0.65rem;
+}
+
+.slidev-layout ul,
+.slidev-layout ol {
+  line-height: 1.45;
+  font-size: 1.05rem;
+}
+
+.slidev-layout li {
+  margin: 0.35em 0;
+}
+
+/* Larger display math */
+.slidev-layout .katex-display {
+  font-size: 1.12em;
+  margin: 0.85em 0;
+}
+
+/* Slightly more breathing room around slides */
+.slidev-page {
+  padding: 2rem 2.5rem;
+}
+
+/* Match the Inter type and margins of the Part II and VI slides. */
+.slidev-page div.slidev-layout.default:not(.astromer-ii),
+.slidev-page .slidev-layout.cover {
+  padding-inline: 42px;
+  letter-spacing: 0;
+}
+
+.slidev-page div.slidev-layout.default:is(.a3, .a5),
+.slidev-page .slidev-layout.cover {
+  font-size: 21px;
+}
+
+.slidev-page .slidev-layout.default:not(.astromer-ii) h1 {
+  font-size: 38px;
+  margin-bottom: 14px;
+}
+
+.slidev-page .slidev-layout.default.history h1 {
+  font-size: 36px;
+}
+
+.slidev-page .slidev-layout.default:is(.task-comparison, .prior) h1 {
+  font-size: 34px;
+}
+
+.slidev-layout:not(.astromer-ii) p {
+  text-wrap: pretty;
+}
+
+/* Size the cover title against the width inside the slide margins. */
+.slidev-layout.cover > div {
+  container-type: inline-size;
+  min-width: 0;
+}
+
+.slidev-layout.cover h3 {
+  color: #123b58;
+  font-weight: 600;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+/* Keep the final reveal inside the frame on the densest slides. */
+.slidev-layout.precision.part-one-1 .katex-display {
+  margin-block: 0.45em;
+}
+
+.slidev-page .slidev-layout.a4.metrics .metric {
+  min-height: 110px;
+}
+
+.slidev-page .slidev-layout.a4.rescale .experiment {
+  grid-template-columns: 380px 1fr;
+}
+
+.slidev-page .slidev-layout.a5.design table {
+  margin-block: 16px;
+}
+
+/* Disable flashy transitions globally */
+.slidev-vclick-target {
+  transition: opacity 0.15s ease;
+}
+
+/* Paper reference under title — slightly softened */
+.slidev-layout em.paper-ref {
+  display: block;
+  margin-top: 0.35rem;
+  max-width: 42rem;
+  line-height: 1.35;
+  font-size: 0.92em;
+  opacity: 0.78;
+  color: inherit;
+}
+
+.slidev-layout .pipeline-box.pipeline-box--unified {
+  margin-top: 0.75rem;
+  width: 100%;
+  padding: 0.65rem 1rem 0.75rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 0.5rem;
+  background: #f1f5f9;
+  color: #334155;
+  text-align: center;
+  line-height: 1.45;
+  font-size: 0.9rem;
+}
+
+/* Reduce global top whitespace before slide titles. */
+   .slidev-layout,
+   .slidev-layout.cover,
+   .slidev-layout.section {
+     padding-top: 1rem !important;
+   }

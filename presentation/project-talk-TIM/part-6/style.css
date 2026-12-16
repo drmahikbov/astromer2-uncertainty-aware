@@ -1,0 +1,84 @@
+/* The lecture uses the same white 980 × 551 canvas and Inter type as Part II. */
+.slidev-layout.astromer-ii.fc {
+  --navy:#123b58; --teal:#006e70; --quiet:#425f73; --rule:#cad9e1;
+  font-size:21px; padding-inline:42px; letter-spacing:0;
+}
+.astromer-ii.fc h1 {font-size:36px; margin:0 0 17px}
+.astromer-ii.fc h3 {font-size:23px; margin:0 0 8px}
+.astromer-ii.fc p {margin:12px 0; line-height:1.36}
+.astromer-ii.fc .katex-display {margin:17px 0;font-size:22px}
+.fc svg:not(.katex *) {display:block;width:100%;font:18px Inter,sans-serif;fill:var(--navy)}
+.fc .fc-wire {fill:none;stroke:#668496;stroke-width:1.8;stroke-linejoin:round}
+.fc .fc-caption,.fc .fc-caption p {margin:0;line-height:1.35;font-size:18px;color:var(--quiet)}
+.fc-cover-title {position:absolute;left:7.6%;top:14%}
+.fc-part {font-weight:600;color:var(--teal);font-size:26px;margin-bottom:14px}
+.astromer-ii.fc-intro h1 {font-size:60px;font-weight:700;line-height:1.075}
+.fc-cover {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+@media screen and (prefers-reduced-motion:no-preference) {
+  .fc-live .fc-fan polyline {stroke-dasharray:1 1;animation:fc-draw 1.9s ease-in-out .12s both}
+  .fc-live .fc-fan polyline:last-child {animation-delay:.5s}
+  .fc-reveal {animation:fc-reveal .3s ease-out both}
+}
+@keyframes fc-draw {from {stroke-dashoffset:1} to {stroke-dashoffset:0}}
+@keyframes fc-reveal {from {opacity:0} to {opacity:1}}
+.astromer-ii.fc-expected h1 {font-size:32px;margin-bottom:13px}
+.fc-window {margin:7px 0}
+.fc-lead {font-size:20px;line-height:1.32;letter-spacing:-.01em}
+.astromer-ii.fc-expected .fc-setup .katex-display {font-size:21px;margin:9px 0}
+.astromer-ii.fc-expected .fc-derive .katex-display {font-size:23px;margin:16px 0}
+.astromer-ii.fc-message h1 {font-size:35px}
+.fc-expect .fc-flow {margin:14px 0 3px}
+.astromer-ii.fc-message .katex-display {font-size:24px;margin:15px 0}
+.astromer-ii.fc-message p {margin:6px 0}
+.astromer-ii.fc-bench .fc-bayes .katex-display {font-size:22px;margin:18px 0}
+.astromer-ii.fc-bench .fc-bayes p {margin:12px 0;font-size:21px}
+.fc-transport {display:grid;align-items:center}
+.astromer-ii.fc-bench .fc-compare .katex-display {margin:17px 0 11px;font-size:22px}
+.astromer-ii.fc-bench .fc-compare .fc-caption p {line-height:1.3;margin:7px 0;font-size:18px}
+.astromer-ii.fc-bench .fc-remember h3 {margin:17px 0 4px;font-size:21px}
+.astromer-ii.fc-bench .fc-remember p {margin:4px 0;font-size:19px}
+.astromer-ii.fc-bench .fc-remember .katex-display {font-size:20px;margin:4px 0}
+
+.fc-identify,.fc-track {height:209px}
+.fc-track {padding-bottom:2px}
+.fc-sampler-pair {display:grid;grid-template-columns:1fr 1fr;gap:18px;text-align:center;margin:16px 0 8px}
+.astromer-ii.fc-sampler .fc-sampler-pair h3 {color:var(--teal);font-size:20px;margin:0}
+.astromer-ii.fc-sampler .fc-sampler-pair .katex-display {display:grid;align-items:center;min-height:77px;margin:2px 0;font-size:20px}
+.astromer-ii.fc-sampler .fc-identify p {margin:0}
+
+.fc-transport {grid-template-columns:323px minmax(0,1fr);gap:32px;border-top:1px solid var(--rule);padding-top:6px}
+.fc .fc-mass {opacity:.68}
+.fc .fc-variable {font:italic 20px KaTeX_Math,serif}
+.astromer-ii.fc-sampler .fc-transport .katex-display {margin:2px 0;font-size:18px}
+.astromer-ii.fc-sampler .fc-transport p {font-size:18px;line-height:1.25;margin:3px 0}
+.astromer-ii.fc-risk h1 {margin-bottom:17px}
+.astromer-ii.fc-risk p {font-size:20px;margin:18px 0 9px}
+.astromer-ii.fc-divider h1 {position:absolute;inset:26% 0 auto;text-align:center;font-size:70px;line-height:1.1}
+.fc-divider svg {position:absolute;inset:54% 0 auto}
+.astromer-ii.fc-patch p {margin:8px 0}
+.fc-patch-strip {margin:10px 0 9px}
+.fc-paper-patch {width:87%;margin:0 auto 12px}
+
+/* Technical appendix. */
+.astromer-ii.fc.enc-app h1 {margin-bottom:13px;font-size:34px}
+.astromer-ii.fc.enc-app h3 {font-size:22px;margin:15px 0 6px;color:var(--teal)}
+.astromer-ii.fc.enc-app p {margin:9px 0;line-height:1.36}
+.astromer-ii.fc.enc-app .katex-display {margin:13px 0;font-size:21px}
+.astromer-ii.fc.enc-app.fc-kl .katex-display {margin:13px 0;font-size:20px}
+.astromer-ii.fc.enc-app.fc-kl p {font-size:20px}
+.astromer-ii.fc.enc-app.fc-aux .katex-display {margin:8px 0;font-size:20px}
+.astromer-ii.fc.enc-app.fc-aux h3 {margin-top:10px}
+.astromer-ii.fc-aux p {font-size:20px}
+.astromer-ii.fc-aux .fc-caption p {font-size:17px}
+.astromer-ii.fc-patch-impl table {font-size:18px;margin:10px 0 12px}
+.astromer-ii.fc-patch-impl :is(td,th) {padding:8px 6px}
+.astromer-ii.fc-patch-impl td:first-child {font-weight:600}
+.astromer-ii.fc-patch-impl p {font-size:20px}
+.astromer-ii.fc.enc-app.fc-patch-impl .katex-display {margin:9px 0}
+.astromer-ii.fc.enc-app.fc-proof .katex-display {margin:9px 0}
+.astromer-ii.fc.enc-app.fc-modes p {font-size:19px;line-height:1.32;margin:10px 0}
+.fc-modes .fc-heatmap {width:100%}
+.fc-iso {display:grid;grid-template-columns:530px 1fr;align-items:center;gap:12px}
+.fc-iso img {width:530px}
+.astromer-ii.fc.enc-app.fc-volume .katex-display {font-size:19px;margin:0 0 16px}
+.astromer-ii.fc.enc-app.fc-volume p {margin:14px 0}
