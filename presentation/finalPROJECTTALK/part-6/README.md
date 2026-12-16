@@ -24,7 +24,7 @@ The main runs are under results/noisy_sine_forecasting/h7_std1_v20_n8192/main. T
 Slidev reads bundled data and figures. To regenerate them from the original repository, run these commands from the repository root with NumPy, SciPy and Matplotlib installed.
 
 ~~~sh
-python3 presentation/project-talk/part-6/figures/prepare.py
-python3 presentation/project-talk/part-6/figures/modes.py
-python3 presentation/project-talk/part-6/figures/modes3d.py
+python3 presentation/finalPROJECTTALK/part-6/figures/prepare.py
+python3 presentation/finalPROJECTTALK/part-6/figures/modes.py
+python3 presentation/finalPROJECTTALK/part-6/figures/modes3d.py
 ~~~

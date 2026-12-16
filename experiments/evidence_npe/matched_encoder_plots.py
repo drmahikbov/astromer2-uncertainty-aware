@@ -13,7 +13,7 @@ from .export import RAW, ROOT
 from .run import BATCH_SIZE, SEED, SELECTION_SIZE, EvidenceSplit, restore
 
 
-PLOT_DIR = ROOT / "presentation/project-talk-TIM/part4-plots/encoder-variants"
+PLOT_DIR = ROOT / "presentation/finalPROJECTTALK/part4-plots/encoder-variants"
 RESULT_DIR = ROOT / "results/periodic_v1"
 PILOT = "evidence_radius_bounded/smoke"
 BOUNDED = "Radius-bounded Evidence"
