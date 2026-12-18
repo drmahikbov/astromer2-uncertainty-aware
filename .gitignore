@@ -34,3 +34,6 @@ __pycache__/
 
 # Local experimental outputs
 /results/
+# Local archives and logs
+*.zip
+*.log

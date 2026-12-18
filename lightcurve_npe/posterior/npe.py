@@ -1,8 +1,7 @@
-"""Gaussian NPE with gamma depth aggregation and built-in standardisation.
+"""Gaussian NPE with optional representation and per-point inputs.
 
-The model takes raw representations and returns the posterior in the
-original units of theta. Standardisation statistics are stored as buffers,
-so they are saved and restored with the weights.
+Inputs to the head: [ z (aggregated R, optional), DeepSets(points) (optional), metadata ].
+The model returns the posterior in the original units of theta.
 """
 
 import torch
@@ -11,11 +10,12 @@ from torch import nn
 from torch.nn import functional as F
 from torch.distributions import MultivariateNormal
 
-from .aggregator import GammaAggregator
+from .aggregators import AGGREGATORS
+from .point_encoder import PointSetEncoder
 
 
 class GaussianNPE(nn.Module):
-    """Conditional Gaussian posterior q(theta | R, m)."""
+    """Conditional Gaussian posterior q(theta | inputs)."""
 
     def __init__(
         self,
@@ -25,6 +25,13 @@ class GaussianNPE(nn.Module):
         metadata_dim: int = 2,
         theta_dim: int = 2,
         epsilon: float = 1e-4,
+        aggregator: str = "gamma",
+        projection_dim: int = 256,
+        mean_head: str = "mlp",
+        use_representation: bool = True,
+        point_dim: int = 0,
+        point_hidden_dim: int = 64,
+        point_output_dim: int = 64,
         R_mean=None,
         R_std=None,
         theta_mean=None,
@@ -35,10 +42,14 @@ class GaussianNPE(nn.Module):
         if theta_dim != 2:
             raise ValueError("This head is written for theta_dim = 2.")
 
+        if mean_head not in ("mlp", "linear"):
+            raise ValueError(f"Unknown mean_head {mean_head!r}.")
+
         self.epsilon = epsilon
+        self.mean_head = mean_head
+        self.use_representation = use_representation
 
         # Standardisation statistics (not trained).
-        # Defaults are placeholders, overwritten when a checkpoint is loaded.
         self.register_buffer(
             "R_mean",
             torch.zeros(n_layers, embedding_dim)
@@ -67,14 +78,46 @@ class GaussianNPE(nn.Module):
             else torch.as_tensor(theta_std, dtype=torch.float32),
         )
 
-        self.aggregator = GammaAggregator(
-            n_layers=n_layers,
-        )
+        input_dim = metadata_dim
+
+        if use_representation:
+
+            aggregator_kwargs = {
+                "n_layers": n_layers,
+                "embedding_dim": embedding_dim,
+            }
+
+            if aggregator == "concat":
+                aggregator_kwargs["projection_dim"] = projection_dim
+
+            self.aggregator = AGGREGATORS[aggregator](
+                **aggregator_kwargs,
+            )
+
+            input_dim += self.aggregator.output_dim
+
+        if point_dim > 0:
+
+            self.point_encoder = PointSetEncoder(
+                input_dim=point_dim,
+                hidden_dim=point_hidden_dim,
+                output_dim=point_output_dim,
+            )
+
+            input_dim += self.point_encoder.output_dim
+
+        else:
+            self.point_encoder = None
+
+        if input_dim == 0:
+            raise ValueError("The model has no inputs.")
+
+        n_outputs = 5 if mean_head == "mlp" else 3
 
         self.network = nn.Sequential(
 
             nn.Linear(
-                embedding_dim + metadata_dim,
+                input_dim,
                 hidden_dim,
             ),
 
@@ -87,41 +130,65 @@ class GaussianNPE(nn.Module):
 
             nn.SiLU(),
 
-            nn.Linear(hidden_dim, 5),
+            nn.Linear(hidden_dim, n_outputs),
         )
+
+        if mean_head == "linear":
+
+            self.mean_layer = nn.Linear(
+                input_dim,
+                theta_dim,
+            )
 
     def forward(
         self,
         representations: torch.Tensor,
         metadata: torch.Tensor,
+        points: torch.Tensor = None,
     ) -> MultivariateNormal:
 
-        # 1. Standardise R.
-        representations = (
-            representations - self.R_mean
-        ) / self.R_std
+        parts = []
 
-        # 2. Depth aggregation, 3. MLP on [z, m].
-        z = self.aggregator(representations)
+        if self.use_representation:
+
+            representations = (
+                representations - self.R_mean
+            ) / self.R_std
+
+            parts.append(
+                self.aggregator(representations)
+            )
+
+        if self.point_encoder is not None:
+
+            parts.append(
+                self.point_encoder(points)
+            )
+
+        parts.append(metadata)
 
         z = torch.cat(
-            [z, metadata],
+            parts,
             dim=-1,
         )
 
         output = self.network(z)
 
-        # 4. Posterior in standardised theta units.
-        mean_tilde = output[:, :2]
+        if self.mean_head == "linear":
+            mean_tilde = self.mean_layer(z)
+            scale_raw = output
+        else:
+            mean_tilde = output[:, :2]
+            scale_raw = output[:, 2:]
 
         l11 = F.softplus(
-            output[:, 2]
+            scale_raw[:, 0]
         ) + self.epsilon
 
-        l21 = output[:, 3]
+        l21 = scale_raw[:, 1]
 
         l22 = F.softplus(
-            output[:, 4]
+            scale_raw[:, 2]
         ) + self.epsilon
 
         zero = torch.zeros_like(l11)
@@ -134,7 +201,6 @@ class GaussianNPE(nn.Module):
             dim=-2,
         )
 
-        # 5. Back to original units: mu = m + s * mu_tilde, L = diag(s) L_tilde.
         mean = self.theta_mean + self.theta_std * mean_tilde
 
         scale_tril = self.theta_std[:, None] * scale_tril_tilde
@@ -149,11 +215,13 @@ class GaussianNPE(nn.Module):
         representations: torch.Tensor,
         metadata: torch.Tensor,
         theta: torch.Tensor,
+        points: torch.Tensor = None,
     ) -> torch.Tensor:
 
         posterior = self(
             representations,
             metadata,
+            points,
         )
 
         return -posterior.log_prob(theta).mean()

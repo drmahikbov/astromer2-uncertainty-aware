@@ -1,12 +1,29 @@
 import numpy as np
 
-from .periodic import PeriodicSimulator
+from .base import BaseSimulator
 
 
 def generate_dataset(
-    simulator: PeriodicSimulator,
+    simulator: BaseSimulator,
     n_samples: int,
+    **kwargs,
 ) -> dict[str, np.ndarray]:
+    """Simulate a split.
+
+    Simulators with a non-Gaussian reference posterior (e.g. ``harmonic_v1``)
+    define their own ``generate_dataset`` with extra reference arrays; keyword
+    arguments such as ``n_reference_samples`` are forwarded to it. Otherwise
+    the original ``periodic_v1`` path below is used unchanged, so baseline
+    splits are reproduced exactly.
+    """
+
+    if hasattr(simulator, "generate_dataset"):
+        return simulator.generate_dataset(n_samples, **kwargs)
+
+    if kwargs:
+        raise TypeError(
+            f"Unexpected arguments for {type(simulator).__name__}: {sorted(kwargs)}"
+        )
 
     if n_samples <= 0:
         raise ValueError(
